@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz 15 Cumpleaños Maite ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:radial-gradient(circle,#200020,#000);
+    font-family:Arial,sans-serif;
+    color:white;
+}
+
+#mensaje{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    max-width:700px;
+    animation:fadeOut 5s forwards;
+    animation-delay:6s;
+}
+
+h1{
+    color:#ff66cc;
+    text-shadow:0 0 20px #ff66cc;
+}
+
+.galaxia{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.centro{
+    position:absolute;
+    font-size:32px;
+    color:#ff66cc;
+    font-weight:bold;
+    text-shadow:0 0 20px #ff66cc;
+}
+
+.palabra{
+    position:absolute;
+    color:#ff99dd;
+    font-weight:bold;
+    text-shadow:0 0 10px #ff66cc;
+    animation:orbitar linear infinite;
+}
+
+@keyframes orbitar{
+    from{transform:rotate(0deg) translateX(220px) rotate(0deg);}
+    to{transform:rotate(360deg) translateX(220px) rotate(-360deg);}
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="mensaje">
+    <h1>💖 Feliz 15 Cumpleaños Maite 💖</h1>
+    <p>
+    Hoy celebras una etapa muy especial de tu vida.
+    Que Dios te bendiga, te cuide siempre y te permita cumplir todos tus sueños.
+    Gracias por existir y por iluminar la vida de quienes te rodean.
+    Con mucho cariño, Manuel ❤️
+    </p>
+</div>
+
+<div class="galaxia">
+    <div class="centro">MANUEL ❤️ MAITE</div>
+</div>
+
+<script>
+
+const frases = [
+"FELIZ 15 CUMPLEAÑOS MAITE",
+"FELICES XV AÑOS",
+"TE AMO",
+"MI PRINCESA",
+"MI NIÑA HERMOSA",
+"ERES MI TODO",
+"AMOR ETERNO",
+"INFINITO ∞",
+"PARA SIEMPRE",
+"MI VIDA",
+"MI CORAZÓN",
+"HOY CELEBRO TU VIDA",
+"QUE DIOS TE BENDIGA",
+"15 PRIMAVERAS",
+"MI PERSONA FAVORITA",
+"SIEMPRE JUNTOS",
+"GRACIAS POR EXISTIR",
+"MANUEL ❤️ MAITE"
+];
+
+const galaxia = document.querySelector('.galaxia');
+
+frases.forEach((texto,i)=>{
+
+let p = document.createElement("div");
+p.className = "palabra";
+p.innerText = texto;
+
+let duracion = 10 + Math.random()*20;
+
+p.style.animationDuration = duracion+"s";
+
+p.style.transform =
+`rotate(${i*(360/frases.length)}deg)
+translateX(220px)`;
+
+galaxia.appendChild(p);
+
+});
+
+</script>
+
+</body>
+</html>
